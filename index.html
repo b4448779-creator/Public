@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="أبو جهاد للبرمجة - عبد الله أحمد عمر حيدرة | الذكاء الاصطناعي، تطوير أندرويد، وصيانة الهواتف الذكية" />
+  <title>أبو جهاد للبرمجة | ملف الأعمال والخدمات</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #090d16 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 88px;
+      line-height: 1.65;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      overflow: hidden;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06121e;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(34, 197, 94, 0.08));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .fav-btn.active {
+      color: #facc15;
+      border-color: #facc15;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .modal h3 {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .modal-group {
+      margin-bottom: 14px;
+    }
+
+    .modal-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .modal-group input[type="text"],
+    .modal-group textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .qualification-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .qualification-item strong {
+      display: block;
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="profile-box">
+      <div class="avatar-wrap" id="avatarBox" title="تغيير الصورة الشخصية">
+        <img id="profileImg" alt="صورة عبد الله أحمد عمر حيدرة" style="display:none;" />
+        <span id="avatarFallback" class="avatar-fallback">أج</span>
+      </div>
+      <div>
+        <div class="brand-title">أبو جهاد للبرمجة</div>
+        <div class="brand-sub">عبد الله أحمد عمر حيدرة</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="openPhotoBtn" type="button">تغيير الصورة</button>
+      <button class="btn btn-primary" id="installBtn" type="button" style="display:none;">تثبيت</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الرئيسية -->
+    <section id="sec-home" class="section active">
+      <div class="hero">
+        <h1>عبد الله أحمد عمر حيدرة — أبو جهاد للبرمجة</h1>
+        <p>متخصص في تطبيقات الذكاء الاصطناعي، تطوير تطبيقات أندرويد، وصيانة الهواتف الذكية برمجياً وهاردوير بأسلوب عملي ومنظم.</p>
+        <div class="badges">
+          <span class="badge">الذكاء الاصطناعي</span>
+          <span class="badge">تطوير أندرويد</span>
+          <span class="badge">صيانة الهواتف</span>
+          <span class="badge">PWA جاهز</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>البرمجة والذكاء الاصطناعي</h3>
+            <p>بناء أدوات وواجهات ويب وتطبيقات ذكية وتكامل واجهات الذكاء الاصطناعي وتطبيقات الـ PWA.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn" type="button" onclick="switchTab('programming')">استعراض القسم</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>صيانة الهواتف الذكية</h3>
+            <p>تشخيص أعطال السوفتوير والأنظمة والمعالجات وفحص الأعطال الدقيقة بخبرة موثقة.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn" type="button" onclick="switchTab('phones')">استعراض القسم</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>المؤهلات والخبرات</h3>
+            <p>دبلوم مايكروسوفت أوفيس (2015 - 93%) ودبلوم صيانة الهواتف الذكية (2023 - 100%).</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn" type="button" onclick="switchTab('about')">عني ومؤهلاتي</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- البرمجة -->
+    <section id="sec-programming" class="section">
+      <input type="text" id="progSearch" class="search-box" placeholder="ابحث في خدمات البرمجة والذكاء الاصطناعي..." />
+      <div class="grid" id="progList"></div>
+    </section>
+
+    <!-- الهواتف -->
+    <section id="sec-phones" class="section">
+      <input type="text" id="phoneSearch" class="search-box" placeholder="ابحث في خدمات صيانة الهواتف..." />
+      <div class="grid" id="phoneList"></div>
+    </section>
+
+    <!-- تواصل معي -->
+    <section id="sec-contact" class="section">
+      <div class="hero">
+        <h1>تواصل معي</h1>
+        <p>للاستفسارات التقنية، المشاريع البرمجية، أو خدمات صيانة الهواتف الذكية.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-card" href="mailto:abujihad.dev@example.com">
+          <div>
+            <strong>البريد الإلكتروني</strong>
+            <div class="brand-sub">للمراسلات الرسمية والمشاريع</div>
+          </div>
+          <span class="badge">مراسلة</span>
+        </a>
+        <div class="card">
+          <h3>إرسال رسالة سريعة</h3>
+          <div class="modal-group">
+            <label for="senderName">الاسم</label>
+            <input type="text" id="senderName" placeholder="اكتب اسمك" />
+          </div>
+          <div class="modal-group">
+            <label for="senderMsg">الرسالة</label>
+            <textarea id="senderMsg" rows="3" placeholder="اكتب تفاصيل طلبك أو استفسارك"></textarea>
+          </div>
+          <button class="btn btn-primary" type="button" id="sendMsgBtn">حفظ مسودة الرسالة</button>
+          <p id="msgStatus" style="margin-top:8px; color: var(--accent-2);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- عني -->
+    <section id="sec-about" class="section">
+      <div class="hero">
+        <h1>عن عبد الله أحمد عمر حيدرة</h1>
+        <p>مطور ومهتم بتقنيات الذكاء الاصطناعي وتطوير تطبيقات أندرويد وصيانة الهواتف الذكية، أقدّم محتوى تقنياً وحلولاً عملية تحت هوية <strong>أبو جهاد للبرمجة</strong>.</p>
+      </div>
+
+      <div class="qualification-item">
+        <strong>دبلوم مايكروسوفت أوفيس — 2015</strong>
+        <p>التقدير / النسبة: 93% — إتقان أدوات المكتب وتنظيم البيانات والمستندات والنماذج الاحترافية.</p>
+      </div>
+
+      <div class="qualification-item">
+        <strong>دبلوم صيانة الهواتف الذكية — 2023</strong>
+        <p>التقدير / النسبة: 100% — خبرة عملية في تشخيص الأعطال البرمجية والنظامية وحلول الصيانة الدقيقة.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" type="button" data-tab="home">الرئيسية</button>
+    <button class="nav-btn" type="button" data-tab="programming">البرمجة</button>
+    <button class="nav-btn" type="button" data-tab="phones">الهواتف</button>
+    <button class="nav-btn" type="button" data-tab="contact">تواصل معي</button>
+    <button class="nav-btn" type="button" data-tab="about">عني</button>
+  </nav>
+
+  <!-- نافذة اختيار الصورة -->
+  <div class="modal-backdrop" id="photoModal">
+    <div class="modal">
+      <h3>تحديث الصورة الشخصية</h3>
+      <div class="modal-group">
+        <label for="photoFileInput">اختيار صورة من الجهاز</label>
+        <input type="file" id="photoFileInput" accept="image/*" />
+      </div>
+      <div class="modal-group">
+        <label for="photoUrlInput">أو لصق رابط صورة مباشر (HTTPS)</label>
+        <input type="text" id="photoUrlInput" placeholder="https://example.com/photo.jpg" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" type="button" id="closePhotoBtn">إغلاق</button>
+        <button class="btn btn-primary" type="button" id="savePhotoUrlBtn">حفظ الصورة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const progItems = [
+      { id: "p1", title: "تطبيقات الويب التقدمية (PWA)", desc: "بناء واجهات ويب سريعة قابلة للتثبيت وتعمل بكفاءة عالية على الهواتف." },
+      { id: "p2", title: "تطوير تطبيقات أندرويد", desc: "تصميم وتطوير تطبيقات أندرويد منظمة مع تجربة استخدام سلسة." },
+      { id: "p3", title: "حلول الذكاء الاصطناعي", desc: "توظيف نماذج وأدوات الذكاء الاصطناعي لأتمتة المهام وبناء مساعدات ذكية." },
+      { id: "p4", title: "هيكلة وتنظيم المشاريع البرمجية", desc: "كتابة كود واضح وقابل للتطوير والصيانة وتجهيز الوثائق والملفات." }
+    ];
+
+    const phoneItems = [
+      { id: "h1", title: "تشخيص أعطال السوفتوير والنظام", desc: "معالجة مشاكل الإقلاع والبطء والأخطاء النظامية واستقرار الأجهزة." },
+      { id: "h2", title: "فحص العتاد والمكونات الدقيقة", desc: "تحديد أعطال الشحن والبطارية والشاشة والاتصال بدقة." },
+      { id: "h3", title: "إعداد وتهيئة أنظمة أندرويد", desc: "ضبط الأمان والأداء وتحسين استهلاك البطارية والذاكرة." },
+      { id: "h4", title: "الاستشارات الفنية والصيانة الوقائية", desc: "إرشادات عملية للحفاظ على الهواتف الذكية وتجنب الأعطال المتكررة." }
+    ];
+
+    const STORAGE_KEYS = {
+      photo: "abu_jihad_profile_photo_v1",
+      favs: "abu_jihad_favs_v1",
+      draft: "abu_jihad_msg_draft_v1"
+    };
+
+    function getFavs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.favs) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function toggleFav(id) {
+      const favs = getFavs();
+      const idx = favs.indexOf(id);
+      if (idx > -1) favs.splice(idx, 1);
+      else favs.push(id);
+      localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify(favs));
+      renderLists();
+    }
+
+    function renderCards(containerId, items, query = "") {
+      const box = document.getElementById(containerId);
+      const favs = getFavs();
+      const q = query.trim().toLowerCase();
+      const filtered = items.filter(
+        (item) => item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+      );
+
+      box.innerHTML = filtered
+        .map((item) => {
+          const isFav = favs.includes(item.id);
+          return `
+            <div class="card">
+              <div>
+                <h3>${item.title}</h3>
+                <p>${item.desc}</p>
+              </div>
+              <div class="card-footer">
+                <button class="fav-btn ${isFav ? "active" : ""}" type="button" onclick="toggleFav('${item.id}')">
+                  ${isFav ? "★ مفضلة" : "☆ حفظ"}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderLists() {
+      renderCards("progList", progItems, document.getElementById("progSearch").value);
+      renderCards("phoneList", phoneItems, document.getElementById("phoneSearch").value);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".section").forEach((sec) => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+      const target = document.getElementById("sec-" + tabName);
+      if (target) target.classList.add("active");
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (activeBtn) activeBtn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("progSearch").addEventListener("input", renderLists);
+    document.getElementById("phoneSearch").addEventListener("input", renderLists);
+
+    const profileImg = document.getElementById("profileImg");
+    const avatarFallback = document.getElementById("avatarFallback");
+    const photoModal = document.getElementById("photoModal");
+    const photoFileInput = document.getElementById("photoFileInput");
+    const photoUrlInput = document.getElementById("photoUrlInput");
+
+    function applySavedPhoto() {
+      const saved = localStorage.getItem(STORAGE_KEYS.photo);
+      if (saved) {
+        profileImg.src = saved;
+        profileImg.style.display = "block";
+        avatarFallback.style.display = "none";
+      } else {
+        profileImg.style.display = "none";
+        avatarFallback.style.display = "block";
+      }
+    }
+
+    profileImg.addEventListener("error", () => {
+      profileImg.style.display = "none";
+      avatarFallback.style.display = "block";
+    });
+
+    function openPhotoModal() {
+      photoModal.classList.add("open");
+    }
+
+    function closePhotoModal() {
+      photoModal.classList.remove("open");
+      photoFileInput.value = "";
+      photoUrlInput.value = "";
+    }
+
+    document.getElementById("openPhotoBtn").addEventListener("click", openPhotoModal);
+    document.getElementById("avatarBox").addEventListener("click", openPhotoModal);
+    document.getElementById("closePhotoBtn").addEventListener("click", closePhotoModal);
+
+    photoFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          localStorage.setItem(STORAGE_KEYS.photo, reader.result);
+          applySavedPhoto();
+          closePhotoModal();
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("savePhotoUrlBtn").addEventListener("click", () => {
+      const url = photoUrlInput.value.trim();
+      if (!url) return;
+      localStorage.setItem(STORAGE_KEYS.photo, url);
+      applySavedPhoto();
+      closePhotoModal();
+    });
+
+    document.getElementById("sendMsgBtn").addEventListener("click", () => {
+      const name = document.getElementById("senderName").value.trim();
+      const msg = document.getElementById("senderMsg").value.trim();
+      if (!msg) return;
+      localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify({ name, msg, date: new Date().toISOString() }));
+      document.getElementById("msgStatus").textContent = "تم حفظ الرسالة محلياً بنجاح.";
+    });
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-block";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    applySavedPhoto();
+    renderLists();
+  </script>
+</body>
+</html>
