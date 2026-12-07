@@ -1,0 +1,20 @@
+{
+  "name": "أبو جهاد للبرمجة",
+  "short_name": "أبو جهاد",
+  "description": "عبد الله أحمد عمر حيدرة - الذكاء الاصطناعي، تطوير أندرويد، وصيانة الهواتف الذكية",
+  "start_url": "/Public/",
+  "scope": "/Public/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/6062/6062646.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
